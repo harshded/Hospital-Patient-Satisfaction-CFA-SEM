@@ -1,0 +1,26 @@
+# Python & Testing
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Raw Data, Stata Installers, Licenses & Academic PII (Never Commit)
+*.csv
+*.xlsx
+*.xls
+*.dta
+*.stsem
+*.pdf
+*.docx
+*.exe
+*.dmg
+*.tar.gz
+STATA*
+Study Material/
+
+# OS & Editor
+.env
+.DS_Store
+Thumbs.db
+.vscode/
