@@ -2,9 +2,11 @@
 
 > **Healthcare SERVQUAL Latent-Variable Modeling (`N = 300`, Stata 16 SEM → Reproducible Python Psychometric & Quality-ROI Simulator)**
 
-[![Live Interactive App](https://img.shields.io/badge/Streamlit-Healthcare%20SEM%20Simulator-FF4B4B?logo=streamlit&logoColor=white)](https://share.streamlit.io/) *(Update with deployed Streamlit Community Cloud URL)*
+[![Live Interactive App](https://img.shields.io/badge/Streamlit-Healthcare%20SEM%20Simulator-FF4B4B?logo=streamlit&logoColor=white)](https://hospital-patient-satisfaction-cfa-sem.streamlit.app)
 [![Notebook](https://img.shields.io/badge/Jupyter-Walkthrough%20Notebook-F37626?logo=jupyter&logoColor=white)](notebooks/patient_satisfaction_cfa_sem.ipynb)
 [![Tests](https://img.shields.io/badge/Pytest-Unit%20Tested-0A9EDC?logo=pytest&logoColor=white)](tests/test_sem_model.py)
+
+> **Live Interactive Dashboard:** [`Hospital Patient Satisfaction`](https://hospital-patient-satisfaction-cfa-sem.streamlit.app)
 
 ## Executive Impact & Contribution Highlights
 
