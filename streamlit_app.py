@@ -50,10 +50,48 @@ st.title("Hospital Patient Satisfaction: CFA & Structural Equation Modeling (SEM
 st.caption("Validating 4 SERVQUAL Latent Dimensions (8 Indicators, N = 300) and Prioritizing Healthcare Quality Investments")
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Survey Sample Size", f"N = {STUDY_METADATA['sample_size']}", "5-Point SERVQUAL Likert")
-k2.metric("Measurement Loadings", "0.80 – 0.98", "All 4 AVE > 0.74 (Valid)")
-k3.metric("Top Satisfaction Drivers", "SP & MQ (β = 0.26)", "Tied #1 Structural Impact")
-k4.metric("Discriminant Validity", "4 / 4 Passed", "Fornell-Larcker Confirmed")
+k1.metric(
+    "Survey Sample Size",
+    f"N = {STUDY_METADATA['sample_size']}",
+    "5-Point SERVQUAL Likert",
+    help="Total hospital patients surveyed across 8 service quality questions on a 1–5 scale.",
+)
+k2.metric(
+    "Measurement Loadings",
+    "0.80 – 0.98",
+    "All 4 AVE > 0.74 (Valid)",
+    help="All 8 survey questions load strongly onto their intended service pillar (benchmark >= 0.70).",
+)
+k3.metric(
+    "Top Satisfaction Drivers",
+    "SP & MQ (β = 0.26)",
+    "Tied #1 Structural Impact",
+    help="Service Process and Medical Quality deliver the highest direct lift in Overall Patient Satisfaction.",
+)
+k4.metric(
+    "Discriminant Validity",
+    "4 / 4 Passed",
+    "Fornell-Larcker Confirmed",
+    help="Confirms all 4 hospital service pillars measure genuinely distinct dimensions without overlap.",
+)
+
+with st.expander("Quick Guide: How to Use This App & Key Concepts Explained", expanded=False):
+    st.markdown(
+        """
+        **How to explore this app:**
+        - **Tab 1 (Impact Ranking):** Compare which hospital service pillars move overall patient satisfaction the most.
+        - **Tab 2 (CFA Reliability):** Verify that the 8 survey questions reliably measure their 4 service pillars.
+        - **Tab 3 (Discriminant Validity):** Confirm that the 4 pillars are genuinely distinct operational levers.
+        - **Tab 4 (ROI Simulator):** Move the sliders to forecast expected patient satisfaction uplift before allocating budget.
+
+        **Key concepts in plain English:**
+        - **CFA (Confirmatory Factor Analysis):** Checks whether survey questions accurately measure the service pillars they were designed for.
+        - **AVE & CR:** Quality scores proving a pillar's questions are consistent (`CR >= 0.70`) and capture strong shared meaning (`AVE >= 0.50`).
+        - **SEM Path Coefficient (β):** Measures how much Overall Patient Satisfaction rises when a pillar improves by `+1` standard deviation.
+        """
+    )
+
+st.divider()
 
 tab1, tab2, tab3, tab4 = st.tabs(
     [
@@ -66,6 +104,9 @@ tab1, tab2, tab3, tab4 = st.tabs(
 
 with tab1:
     st.subheader("Direct Structural Paths onto Overall Patient Satisfaction (sat)")
+    st.caption(
+        "What this view shows: Higher β values mean stronger direct impact on patient satisfaction—helping hospital leadership rank where to invest first."
+    )
     sp_df = pd.DataFrame(STRUCTURAL_PATHS_STATA)
     fig_b = go.Figure(
         go.Bar(
@@ -82,6 +123,9 @@ with tab1:
 
 with tab2:
     st.subheader("CFA Standardized Factor Loadings (Stata 16 Output)")
+    st.caption(
+        "What this view shows: Verifies that every survey question strongly represents its assigned pillar (loadings >= 0.70) and passes AVE (>= 0.50) and Composite Reliability (>= 0.70)."
+    )
     mdf = pd.DataFrame(MEASUREMENT_MODEL_STATA)
     fig_l = go.Figure(
         go.Bar(
@@ -100,6 +144,9 @@ with tab2:
 
 with tab3:
     st.subheader("Fornell-Larcker Discriminant Validity Check")
+    st.caption(
+        "What this view shows: Confirms each service pillar is distinct by verifying that the square root of its AVE exceeds its correlation with every other pillar."
+    )
     st.dataframe(fl_df, use_container_width=True, hide_index=True)
     st.subheader("Inter-Construct Correlation Matrix (Stata 16 SEM)")
     st.dataframe(pd.DataFrame(CONSTRUCT_CORRELATIONS), use_container_width=True)
@@ -118,9 +165,22 @@ with tab4:
 
     sim = simulate_satisfaction_uplift(d_sp, d_mq, d_fq, d_ss)
     r1, r2, r3 = st.columns(3)
-    r1.metric("Baseline Satisfaction Index", f"{sim['baseline_satisfaction_index']:.2f}")
-    r2.metric("Projected Satisfaction Index", f"{sim['projected_satisfaction_index']:.2f}", f"+{sim['total_satisfaction_lift']:.3f} pts")
-    r3.metric("Relative Uplift", f"+{sim['pct_lift_over_baseline']:.2f}%")
+    r1.metric(
+        "Baseline Satisfaction Index",
+        f"{sim['baseline_satisfaction_index']:.2f}",
+        help="Starting standardized patient satisfaction baseline before planned operational upgrades.",
+    )
+    r2.metric(
+        "Projected Satisfaction Index",
+        f"{sim['projected_satisfaction_index']:.2f}",
+        f"+{sim['total_satisfaction_lift']:.3f} pts",
+        help="Forecasted satisfaction score combining weighted β impacts across all four pillars.",
+    )
+    r3.metric(
+        "Relative Uplift",
+        f"+{sim['pct_lift_over_baseline']:.2f}%",
+        help="Percentage improvement over the baseline satisfaction index under the selected scenario.",
+    )
 
     contribs = sim["contributions_by_construct"]
     fig_u = go.Figure(
